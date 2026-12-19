@@ -631,9 +631,11 @@ function renderMarkers() {
       nameLabel.textContent = name;
 
       nameLabel.style.position = "absolute";
-      nameLabel.style.left = point.x + "%";
-      nameLabel.style.top = (100 - point.y) + "%";
-      nameLabel.style.transform = "translate(-50%, 17px)";
+      marker.style.left = point.x + "%";
+      marker.style.top = (100 - point.y) + "%";
+      marker.style.transform = "translate(-50%, -100%)";
+      nameLabel.style.transform = "translate(-50%, 100%)";
+      nameLabel.style.marginTop = "2px";
 
       nameLabel.style.display = "inline-block";
       nameLabel.style.maxWidth = "150px";
