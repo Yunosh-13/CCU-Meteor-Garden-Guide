@@ -578,7 +578,8 @@ function getHistoryBuildings() {
 function renderMarkers() {
   const mapStage = document.getElementById("mapStage");
 
-  mapStage.querySelectorAll(".marker, .marker-label")
+  // 先清除舊標記與名稱，避免重複顯示
+  mapStage.querySelectorAll(".marker, .marker-label, .marker-name")
     .forEach(el => el.remove());
 
   const targetList = currentMapMode === "history"
@@ -594,10 +595,12 @@ function renderMarkers() {
 
     points.forEach(point => {
       let name = textFor(building.nameZh, building.nameEn);
+
       if (point.labelZh) {
         name += " " + textFor(point.labelZh, point.labelEn);
       }
 
+      // 建立景點圖釘
       const marker = document.createElement("button");
       marker.type = "button";
       marker.className = "marker";
@@ -607,7 +610,10 @@ function renderMarkers() {
       marker.style.top = (100 - point.y) + "%";
 
       marker.title = name;
-      marker.setAttribute("aria-label", textFor("查看", "View") + " " + name);
+      marker.setAttribute(
+        "aria-label",
+        textFor("查看", "View") + " " + name
+      );
 
       marker.onclick = () => {
         if (currentMapMode === "history") {
@@ -619,13 +625,50 @@ function renderMarkers() {
 
       mapStage.appendChild(marker);
 
-      // 景點介紹：在活動中心旁標示導覽起點
-      if (currentMapMode === "attractions" && building.id === "activity-center") {
+      // 建立顯示在圖釘下方的景點名稱
+      const nameLabel = document.createElement("span");
+      nameLabel.className = "marker-name";
+      nameLabel.textContent = name;
+
+      nameLabel.style.position = "absolute";
+      nameLabel.style.left = point.x + "%";
+      nameLabel.style.top = (100 - point.y) + "%";
+      nameLabel.style.transform = "translate(-50%, 17px)";
+
+      nameLabel.style.display = "inline-block";
+      nameLabel.style.maxWidth = "150px";
+      nameLabel.style.padding = "3px 7px";
+      nameLabel.style.borderRadius = "7px";
+
+      nameLabel.style.background = "rgba(255, 255, 255, 0.94)";
+      nameLabel.style.color = "#263238";
+      nameLabel.style.border = "1px solid rgba(60, 70, 80, 0.22)";
+      nameLabel.style.boxShadow = "0 1px 4px rgba(0, 0, 0, 0.16)";
+
+      nameLabel.style.fontSize = "12px";
+      nameLabel.style.fontWeight = "600";
+      nameLabel.style.lineHeight = "1.35";
+      nameLabel.style.textAlign = "center";
+      nameLabel.style.whiteSpace = "normal";
+      nameLabel.style.wordBreak = "keep-all";
+
+      nameLabel.style.pointerEvents = "none";
+      nameLabel.style.zIndex = "20";
+      nameLabel.style.transformOrigin = "top center";
+
+      mapStage.appendChild(nameLabel);
+
+      // 活動中心旁標示導覽起點
+      if (
+        currentMapMode === "attractions" &&
+        building.id === "activity-center"
+      ) {
         const badge = document.createElement("span");
         badge.className = "marker-label start-badge";
         badge.textContent = "START";
         badge.style.left = marker.style.left;
         badge.style.top = marker.style.top;
+
         mapStage.appendChild(badge);
       }
     });
