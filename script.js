@@ -645,7 +645,7 @@ function renderMarkers() {
       nameLabel.style.border = "1px solid rgba(60, 70, 80, 0.22)";
       nameLabel.style.boxShadow = "0 1px 4px rgba(0, 0, 0, 0.16)";
 
-      nameLabel.style.fontSize = "12px";
+      nameLabel.style.fontSize = "clamp(11px, 0.85vw, 14px)";
       nameLabel.style.fontWeight = "600";
       nameLabel.style.lineHeight = "1.35";
       nameLabel.style.textAlign = "center";
