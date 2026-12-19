@@ -438,7 +438,6 @@ const buildings = [
     nameEn: "Faculty Housing",
     isAttraction: false,
     showInHistory: true,
-    // 尚無座標：地圖上不顯示標記
     facilities: [],
     historyZh: "校園中的住宅聚落——學術與生活的延伸\n國立中正大學學人宿舍是創校初期整體校園生活機能規劃的重要組成部分。相較於提供大量學生集中住宿的大學部宿舍，學人宿舍更著重家庭生活、居住品質及私人空間，透過不同住宅形式，滿足教職員及其家庭的多元居住需求。\n\n根據官方校史建築工程資料，學人宿舍分為甲、乙、丙、丁、戊五種建築形式，各類型具有不同的樓地板面積、住宅配置及使用機能，反映創校初期對於不同家庭規模與居住需求的考量。\n\n其中，甲式與乙式宿舍皆採雙併式住宅設計。甲式宿舍共有五棟、十戶，每戶樓地板面積約189平方公尺；乙式宿舍則共有二十七棟、五十四戶，每戶樓地板面積約156平方公尺。兩種住宅皆規劃三間臥房、三間衛浴，以及更衣室、客廳與餐廳等生活空間，在維持完整住宅機能的同時，透過不同的建築面積提供多樣化的居住選擇。\n\n丙式宿舍共有三棟、十二戶，每戶樓地板面積約147平方公尺；丁式宿舍則採一棟一戶的住宅形式，樓地板面積約373平方公尺。不同住宅類型共同構成學人宿舍區的空間特色，使校園住宅不侷限於單一格局，而能因應不同家庭的生活需求。\n\n從校園發展的角度而言，學人宿舍不只是提供教職員住宿的住宅設施，更是中正大學建立完整學術社群的重要基礎。透過將教學、研究與居住空間納入整體校園規劃，使大學不再只是上課及工作的場所，也成為具有日常生活機能的社群環境。\n\n學人宿舍反映中正大學創校初期的大學城構想，見證學校從基礎建築工程逐步發展為完整學術生活環境的歷程。相較於具有鮮明造型的學院建築，學人宿舍以住宅空間呈現校園歷史的另一個面向，是理解中正大學空間發展、教職員生活及學術社群形成的重要建築群。",
     historyEn: "A Residential Village on Campus: Where Scholarship Meets Daily Life\nFaculty Housing at National Chung Cheng University was an important part of the campus living functions planned in the university's founding period. Compared with the undergraduate dormitories, which house large numbers of students, faculty housing places more emphasis on family life, living quality and private space, using different housing types to meet the varied needs of faculty, staff and their families.\n\nAccording to official university building records, faculty housing comes in five types, A, B, C, D and E, each with different floor areas, layouts and functions, reflecting the consideration given in the early days to families of different sizes and needs.\n\nTypes A and B are both semi-detached designs. Type A has five buildings with ten units of about 189 square meters each, and Type B has twenty-seven buildings with fifty-four units of about 156 square meters each. Both include three bedrooms, three bathrooms, a dressing room, a living room and a dining room, offering different choices of size while keeping complete residential functions.\n\nType C has three buildings with twelve units of about 147 square meters each, while Type D consists of single-household houses of about 373 square meters. Together, these types give the faculty housing area its spatial character, so that campus housing is not limited to a single layout and can meet the needs of different families.\n\nIn terms of campus development, faculty housing is more than accommodation for staff; it is an important foundation for building a complete academic community at CCU. By including teaching, research and living spaces in one master plan, the university became not just a place for classes and work, but a community where daily life takes place.\n\nFaculty housing reflects the university town concept of CCU's founding period and records the school's progress from basic construction to a complete environment for academic life. Compared with the distinctive college buildings, it presents another side of campus history through residential space, and is an important building group for understanding CCU's spatial development, faculty life and the formation of its academic community."
@@ -573,13 +572,13 @@ function getHistoryBuildings() {
 }
 
 /* ==================================
-   3. 產生地圖標記
+   3. 產生地圖標記（桌機與手機精準對齊）
 ================================== */
 function renderMarkers() {
   const mapStage = document.getElementById("mapStage");
 
   // 先清除舊標記與名稱，避免重複顯示
-  mapStage.querySelectorAll(".marker, .marker-label, .marker-name")
+  mapStage.querySelectorAll(".marker, .marker-label, .marker-name, .marker-group")
     .forEach(el => el.remove());
 
   const targetList = currentMapMode === "history"
@@ -595,9 +594,22 @@ function renderMarkers() {
 
     points.forEach(point => {
       let name = textFor(building.nameZh, building.nameEn);
-
       if (point.labelZh) {
         name += " " + textFor(point.labelZh, point.labelEn);
+      }
+
+      // 統一以 .marker-group 錨定座標，確保電腦版與手機版圖標、名稱、START 徽章完全對齊
+      const group = document.createElement("div");
+      group.className = "marker-group";
+      group.style.left = point.x + "%";
+      group.style.top = (100 - point.y) + "%";
+
+      // 活動中心上方標示導覽起點 START
+      if (currentMapMode === "attractions" && building.id === "activity-center") {
+        const badge = document.createElement("span");
+        badge.className = "marker-label start-badge";
+        badge.textContent = "START";
+        group.appendChild(badge);
       }
 
       // 建立景點圖釘
@@ -605,17 +617,14 @@ function renderMarkers() {
       marker.type = "button";
       marker.className = "marker";
       marker.textContent = pinIcon;
-
-      marker.style.left = point.x + "%";
-      marker.style.top = (100 - point.y) + "%";
-
       marker.title = name;
       marker.setAttribute(
         "aria-label",
         textFor("查看", "View") + " " + name
       );
 
-      marker.onclick = () => {
+      marker.onclick = (event) => {
+        event.stopPropagation();
         if (currentMapMode === "history") {
           openHistoryPopup(building.id);
         } else {
@@ -623,60 +632,19 @@ function renderMarkers() {
         }
       };
 
-      mapStage.appendChild(marker);
-
       // 建立顯示在圖釘下方的景點名稱
       const nameLabel = document.createElement("span");
       nameLabel.className = "marker-name";
       nameLabel.textContent = name;
 
-      nameLabel.style.position = "absolute";
-      marker.style.left = point.x + "%";
-      marker.style.top = (100 - point.y) + "%";
-      nameLabel.style.top = (100 - point.y) + "%";
-      nameLabel.style.transform = "translate(-50%, 17px)";
-
-      nameLabel.style.display = "inline-block";
-      nameLabel.style.maxWidth = "150px";
-      nameLabel.style.padding = "3px 7px";
-      nameLabel.style.borderRadius = "7px";
-
-      nameLabel.style.background = "rgba(255, 255, 255, 0.94)";
-      nameLabel.style.color = "#263238";
-      nameLabel.style.border = "1px solid rgba(60, 70, 80, 0.22)";
-      nameLabel.style.boxShadow = "0 1px 4px rgba(0, 0, 0, 0.16)";
-
-      nameLabel.style.fontSize = "clamp(11px, 0.85vw, 14px)";
-      nameLabel.style.fontWeight = "600";
-      nameLabel.style.lineHeight = "1.35";
-      nameLabel.style.textAlign = "center";
-      nameLabel.style.whiteSpace = "normal";
-      nameLabel.style.wordBreak = "keep-all";
-
-      nameLabel.style.pointerEvents = "none";
-      nameLabel.style.zIndex = "20";
-      nameLabel.style.transformOrigin = "top center";
-
-      mapStage.appendChild(nameLabel);
-
-      // 活動中心旁標示導覽起點
-      if (
-        currentMapMode === "attractions" &&
-        building.id === "activity-center"
-      ) {
-        const badge = document.createElement("span");
-        badge.className = "marker-label start-badge";
-        badge.textContent = "START";
-        badge.style.left = marker.style.left;
-        badge.style.top = marker.style.top;
-
-        mapStage.appendChild(badge);
-      }
+      group.appendChild(marker);
+      group.appendChild(nameLabel);
+      mapStage.appendChild(group);
     });
   });
 }
 
-/* 建築歷史圖片：檔案請放在 images 資料夾 */
+/* 建築歷史圖片：檔案請放在 images 資料夾（支援單張字串或多張陣列） */
 const historyImages = {
   "hist-library-info": "images/history-library-info.jpg",
   "hist-gymnasium": "images/history-gymnasium.jpg",
@@ -688,7 +656,13 @@ const historyImages = {
   "hist-faculty-housing": "images/history-faculty-housing.jpg",
   "hist-management": "images/history-management.jpg",
   "hist-track-stadium": "images/history-track-stadium.jpg",
-  "hist-outdoor-courts": "images/history-outdoor-courts.jpg",
+  "hist-outdoor-courts": [
+    "images/history-outdoor-courts.jpg",
+    "images/history-outdoor-courts-2.jpg",
+    "images/history-outdoor-courts-3.jpg",
+    "images/history-outdoor-courts-4.jpg",
+    "images/history-outdoor-courts-5.jpg"
+  ],
   "hist-landscape-garden": "images/history-landscape-garden.jpg",
   "hist-law": "images/history-law.jpg",
   "hist-education-1": "images/history-education-1.jpg",
@@ -697,6 +671,69 @@ const historyImages = {
   "hist-activity-center": "images/history-activity-center.jpg",
   "hist-administration": "images/history-administration.jpg"
 };
+
+function getHistoryImageList(buildingId) {
+  const entry = historyImages[buildingId];
+  if (!entry) return [];
+  return Array.isArray(entry) ? entry : [entry];
+}
+
+function renderHistoryGallery(container, images, altText) {
+  container.innerHTML = "";
+  if (!images.length) return;
+
+  if (images.length === 1) {
+    const img = document.createElement("img");
+    img.src = images[0];
+    img.alt = altText;
+    img.className = "history-main-image";
+    img.onerror = function () { this.style.display = "none"; };
+    container.appendChild(img);
+    return;
+  }
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "carousel-shell";
+
+  const viewport = document.createElement("div");
+  viewport.className = "carousel-viewport";
+
+  const carousel = document.createElement("div");
+  carousel.className = "photo-carousel";
+
+  images.forEach((src, idx) => {
+    const slide = document.createElement("div");
+    slide.className = "photo-slide";
+    slide.appendChild(createPhoto(src, `${altText} (${idx + 1}/${images.length})`));
+    carousel.appendChild(slide);
+  });
+
+  viewport.appendChild(carousel);
+  addCarouselControls(viewport, carousel);
+
+  const footer = document.createElement("div");
+  footer.className = "slide-footer";
+
+  const label = document.createElement("span");
+  label.textContent = textFor(`📷 建築照片 (1/${images.length})`, `📷 Photos (1/${images.length})`);
+
+  const hint = document.createElement("span");
+  hint.className = "slide-hint";
+  hint.textContent = textFor("← 左右滑動或按箭頭切換 →", "← Swipe or use arrows →");
+
+  carousel.addEventListener("scroll", () => {
+    const width = carousel.clientWidth || 1;
+    const idx = Math.min(images.length - 1, Math.max(0, Math.round(carousel.scrollLeft / width)));
+    label.textContent = textFor(`📷 建築照片 (${idx + 1}/${images.length})`, `📷 Photos (${idx + 1}/${images.length})`);
+  });
+
+  footer.appendChild(label);
+  footer.appendChild(hint);
+
+  wrapper.appendChild(viewport);
+  wrapper.appendChild(footer);
+  container.appendChild(wrapper);
+}
 
 /* ==================================
    4. 開啟景點 Popup / 歷史 Popup
@@ -708,8 +745,10 @@ function openPopup(buildingId) {
   const name = textFor(building.nameZh, building.nameEn);
   document.getElementById("popupBuildingName").textContent = name;
 
-  document.getElementById("attractionPopupContent").style.display = "block";
-  document.getElementById("historyPopupContent").style.display = "none";
+  const attrContent = document.getElementById("attractionPopupContent");
+  const histContent = document.getElementById("historyPopupContent");
+  attrContent.style.display = "block";
+  histContent.style.display = "none";
 
   renderScenes(building);
   renderFacilities(building);
@@ -737,17 +776,36 @@ function openHistoryPopup(buildingId) {
   document.getElementById("historyPopupContent").style.display = "block";
 
   const historyImage = document.getElementById("historyPopupImage");
-  const imagePath = historyImages[buildingId];
-  historyImage.onerror = function () {
-    this.style.display = "none";
-  };
-  if (imagePath) {
-    historyImage.src = imagePath;
-    historyImage.alt = name;
-    historyImage.style.display = "block";
-  } else {
-    historyImage.removeAttribute("src");
+  const imageList = getHistoryImageList(buildingId);
+
+  let gallery = document.getElementById("historyPopupGallery");
+  if (!gallery) {
+    gallery = document.createElement("div");
+    gallery.id = "historyPopupGallery";
+    gallery.style.marginBottom = "12px";
+    historyImage.parentNode.insertBefore(gallery, historyImage);
+  }
+
+  if (imageList.length > 1) {
     historyImage.style.display = "none";
+    historyImage.removeAttribute("src");
+    gallery.style.display = "block";
+    renderHistoryGallery(gallery, imageList, name);
+  } else {
+    gallery.style.display = "none";
+    gallery.innerHTML = "";
+    const imagePath = imageList[0];
+    historyImage.onerror = function () {
+      this.style.display = "none";
+    };
+    if (imagePath) {
+      historyImage.src = imagePath;
+      historyImage.alt = name;
+      historyImage.style.display = "block";
+    } else {
+      historyImage.removeAttribute("src");
+      historyImage.style.display = "none";
+    }
   }
 
   document.getElementById("historyPopupText").textContent =
@@ -797,9 +855,7 @@ function renderNextStop(building) {
 /* ==================================
    5. 建立大圖片左右滑動（第1張：劇中畫面，往左滑：現在照片）
 ================================== */
-function addCarouselControls(shell, carousel) {
-  shell.classList.add("carousel-shell");
-
+function addCarouselControls(viewport, carousel) {
   const makeButton = (direction) => {
     const button = document.createElement("button");
     button.type = "button";
@@ -820,7 +876,6 @@ function addCarouselControls(shell, carousel) {
       const totalSlides = carousel.children.length;
       if (!totalSlides) return;
 
-      // 循環切換：第一張的上一張是最後一張，反之亦然。
       const nextIndex = direction === "next"
         ? (currentIndex + 1) % totalSlides
         : (currentIndex - 1 + totalSlides) % totalSlides;
@@ -834,13 +889,16 @@ function addCarouselControls(shell, carousel) {
     return button;
   };
 
-  shell.appendChild(makeButton("prev"));
-  shell.appendChild(makeButton("next"));
+  viewport.appendChild(makeButton("prev"));
+  viewport.appendChild(makeButton("next"));
 }
 
 function createPhotoSlider(dramaSrc, realSrc) {
   const wrapper = document.createElement("div");
   wrapper.className = "carousel-shell";
+
+  const viewport = document.createElement("div");
+  viewport.className = "carousel-viewport";
 
   const carousel = document.createElement("div");
   carousel.className = "photo-carousel";
@@ -858,7 +916,10 @@ function createPhotoSlider(dramaSrc, realSrc) {
   carousel.appendChild(slide1);
   carousel.appendChild(slide2);
 
-  // 底部標籤與滑動提示
+  viewport.appendChild(carousel);
+  addCarouselControls(viewport, carousel);
+
+  // 底部標籤與滑動提示（置於 viewport 外，避免與箭頭重疊）
   const footer = document.createElement("div");
   footer.className = "slide-footer";
 
@@ -883,8 +944,7 @@ function createPhotoSlider(dramaSrc, realSrc) {
   footer.appendChild(label);
   footer.appendChild(hint);
 
-  wrapper.appendChild(carousel);
-  addCarouselControls(wrapper, carousel);
+  wrapper.appendChild(viewport);
   wrapper.appendChild(footer);
   return wrapper;
 }
@@ -936,7 +996,7 @@ function createPhoto(src, label) {
   img.src = src;
   img.alt = label;
 
-  img.onerror = function() {
+  img.onerror = function () {
     const placeholder = document.createElement("div");
     placeholder.className = "photo-placeholder";
     placeholder.textContent = src;
@@ -966,6 +1026,9 @@ function renderFacilities(building) {
     const carouselShell = document.createElement("div");
     carouselShell.className = "carousel-shell";
 
+    const viewport = document.createElement("div");
+    viewport.className = "carousel-viewport";
+
     const carousel = document.createElement("div");
     carousel.className = "photo-carousel";
 
@@ -979,6 +1042,9 @@ function renderFacilities(building) {
 
     carousel.appendChild(slide1);
     carousel.appendChild(slide2);
+
+    viewport.appendChild(carousel);
+    addCarouselControls(viewport, carousel);
 
     const footer = document.createElement("div");
     footer.className = "slide-footer";
@@ -1004,10 +1070,9 @@ function renderFacilities(building) {
     footer.appendChild(label);
     footer.appendChild(hint);
 
-    carouselShell.appendChild(carousel);
-    addCarouselControls(carouselShell, carousel);
+    carouselShell.appendChild(viewport);
+    carouselShell.appendChild(footer);
     card.appendChild(carouselShell);
-    card.appendChild(footer);
     list.appendChild(card);
     return;
   }
@@ -1084,242 +1149,5 @@ function renderHistory() {
     const imagePlaceholder = document.createElement("span");
     imagePlaceholder.className = "history-row-image-placeholder";
     imagePlaceholder.textContent = textFor("請將此建築照片放入 images 資料夾", "Add this building photo to the images folder");
-    const imagePath = historyImages[building.id];
-    if (imagePath) {
-      historyImage.onload = () => { imagePlaceholder.style.display = "none"; };
-      historyImage.onerror = () => { historyImage.style.display = "none"; };
-      historyImage.src = imagePath;
-      imageFrame.appendChild(historyImage);
-    }
-    imageFrame.appendChild(imagePlaceholder);
-    card.appendChild(imageFrame);
 
-    const header = document.createElement("div");
-    header.className = "history-row-header";
-
-    const title = document.createElement("h3");
-    title.textContent = textFor(building.nameZh, building.nameEn);
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "history-detail-btn";
-    button.textContent = textFor("詳細說明 ›", "Details ›");
-
-    const detail = document.createElement("div");
-    detail.className = "history-detail";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = historyFor(building);
-    detail.appendChild(paragraph);
-
-    header.onclick = () => openHistoryCard(building.id);
-
-    header.appendChild(title);
-    header.appendChild(button);
-    card.appendChild(header);
-    card.appendChild(detail);
-    historyList.appendChild(card);
-  });
-
-  showOnlyHistory();
-}
-
-// 從景點進來時只顯示該建築（並展開）；null 代表顯示全部
-let onlyHistoryId = null;
-
-function showOnlyHistory() {
-  document.querySelectorAll("#historyList .history-row").forEach(card => {
-    const isTarget = card.id === "history-" + onlyHistoryId;
-    card.style.display = !onlyHistoryId || isTarget ? "" : "none";
-
-    // 只看單一建築時說明已直接顯示，不需要按鈕
-    card.querySelector(".history-detail-btn").style.display = isTarget ? "none" : "";
-
-    card.querySelector(".history-detail").classList.toggle("open", isTarget);
-  });
-}
-
-// 景點 id → 建築歷史 id（沒列在這裡的景點不會顯示「查看建築歷史」）
-const historyLinks = {
-  "activity-center": "hist-activity-center", // 活動中心 → 學生活動中心
-  "library": "hist-library-info",            // 圖資大樓 → 圖書資訊大樓
-  "gym-outside": "hist-gymnasium"            // 體育館外面 → 體育館
-};
-
-let returnBuildingId = null; // 返回鍵要回去的景點
-
-function backToAttraction() {
-  currentMapMode = "attractions";
-  updateCategoryButtons();
-  renderMarkers();
-  showPage("mapPage", document.querySelectorAll("nav button")[0]);
-  openPopup(returnBuildingId);
-}
-
-// 從歷史清單點建築：跳出說明框，上方是「返回建築歷史」
-function openHistoryCard(buildingId) {
-  if (onlyHistoryId) return; // 單一建築畫面已直接顯示說明
-  openHistoryPopup(buildingId);
-  document.getElementById("popupBackButton").style.display = "";
-  document.querySelector("#buildingPopup .close-btn").style.display = "none";
-}
-
-function openHistoryFromPopup() {
-  const historyId = historyLinks[window.currentBuildingId];
-  if (!historyId) return;
-
-  returnBuildingId = window.currentBuildingId;
-  showPage("historyPage", document.querySelectorAll("nav button")[2]);
-  document.getElementById("historyBackButton").style.display = "";
-
-  onlyHistoryId = historyId;
-  showOnlyHistory();
-  document.getElementById("historyPage").scrollTop = 0;
-}
-
-/* ==================================
-   10. Tour：導覽景點順序
-================================== */
-function renderTour() {
-  const tourList = document.getElementById("tourList");
-  tourList.innerHTML = "";
-
-  const stops = getAttractionStops();
-  stops.forEach((building, index) => {
-    const card = document.createElement("div");
-    card.className = "info-card";
-
-    const title = document.createElement("h3");
-    title.textContent = (index + 1) + ". " +
-      (textFor(building.nameZh, building.nameEn));
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "action-btn";
-    button.textContent = textFor("查看景點", "View Location");
-
-    button.onclick = () => {
-      currentMapMode = "attractions";
-      updateCategoryButtons();
-      renderMarkers();
-      const mapButton = document.querySelectorAll("nav button")[0];
-      showPage("mapPage", mapButton);
-      openPopup(building.id);
-    };
-
-    card.appendChild(title);
-    card.appendChild(button);
-    tourList.appendChild(card);
-  });
-}
-
-/* ==================================
-   地圖縮放：雙擊、雙指撐開 / 合起
-   放大後用手指上下左右滑動查看
-================================== */
-const DOUBLE_TAP_ZOOM = 1.6; // 雙擊放大倍率
-const MAX_ZOOM = 3;          // 雙指最大倍率
-
-function setupMapZoom() {
-  const area = document.querySelector(".map-area");
-  const stage = document.getElementById("mapStage");
-  let scale = 1;
-  let pinch = null;
-  let lastTime = 0;
-  let lastX = 0;
-  let lastY = 0;
-
-  // 取得畫面上某一點位於地圖的比例位置
-  function ratioAt(x, y) {
-    const box = stage.getBoundingClientRect();
-    return { x: (x - box.left) / box.width, y: (y - box.top) / box.height };
-  }
-
-  // 縮放到指定倍率，並讓 ratio 那一點移到畫面座標 (x, y)
-  function setZoom(newScale, ratio, x, y) {
-    scale = Math.min(MAX_ZOOM, Math.max(1, newScale));
-
-    if (scale === 1) {
-      stage.style.width = "";
-      stage.style.maxWidth = "";
-      area.scrollTo(0, 0);
-      return;
-    }
-
-    const style = getComputedStyle(area);
-    const inner = area.clientWidth -
-      parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    stage.style.maxWidth = "none";
-    stage.style.width = Math.min(inner, 440) * scale + "px";
-
-    const box = stage.getBoundingClientRect();
-    area.scrollLeft += box.left + ratio.x * box.width - x;
-    area.scrollTop += box.top + ratio.y * box.height - y;
-  }
-
-  // 雙指中點與距離
-  function measure(touches) {
-    const [a, b] = touches;
-    return {
-      x: (a.clientX + b.clientX) / 2,
-      y: (a.clientY + b.clientY) / 2,
-      distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
-    };
-  }
-
-  area.addEventListener("touchstart", event => {
-    if (event.touches.length !== 2) return;
-    event.preventDefault();
-    const m = measure(event.touches);
-    pinch = { distance: m.distance, scale: scale, ratio: ratioAt(m.x, m.y) };
-    lastTime = 0;
-  }, { passive: false });
-
-  area.addEventListener("touchmove", event => {
-    if (!pinch || event.touches.length !== 2) return;
-    event.preventDefault();
-    const m = measure(event.touches);
-    setZoom(pinch.scale * m.distance / pinch.distance, pinch.ratio, m.x, m.y);
-  }, { passive: false });
-
-  const endPinch = event => {
-    if (event.touches.length < 2) pinch = null;
-  };
-  area.addEventListener("touchend", endPinch);
-  area.addEventListener("touchcancel", endPinch);
-
-  // iPhone Safari：避免雙指時整個網頁被放大
-  area.addEventListener("gesturestart", event => event.preventDefault());
-
-  area.addEventListener("click", event => {
-    // 點景點標記時不縮放
-    if (event.target.closest(".marker")) return;
-
-    const now = Date.now();
-    const isDoubleTap = now - lastTime < 350 &&
-      Math.hypot(event.clientX - lastX, event.clientY - lastY) < 40;
-
-    lastTime = isDoubleTap ? 0 : now;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    if (!isDoubleTap) return;
-
-    const view = area.getBoundingClientRect();
-    setZoom(
-      scale > 1 ? 1 : DOUBLE_TAP_ZOOM,
-      ratioAt(event.clientX, event.clientY),
-      view.left + view.width / 2,
-      view.top + view.height / 2
-    );
-  });
-}
-
-/* ==================================
-   11. 啟動網站
-================================== */
-applyLanguage();
-updateCategoryButtons();
-renderMarkers();
-renderHistory();
-renderTour();
-setupMapZoom();
+    const imageList = getHistoryImageList(building.id);
