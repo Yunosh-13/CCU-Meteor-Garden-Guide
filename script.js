@@ -85,6 +85,8 @@ function applyLanguage() {
 
 /* ==================================
    2. 景點與全校建築資料
+   labelSide（選填）：標記名稱顯示的位置，避免相鄰標記重疊
+     不填 = 圖標下方；"top" 上方；"left" 左側；"right" 右側
 ================================== */
 const buildings = [
   // --- 景點介紹與導覽路線 ---
@@ -95,6 +97,7 @@ const buildings = [
     isAttraction: true,
     showInHistory: false,
     x: 45.31, y: 20.10,
+    labelSide: "left",
     filmingLocations: [
       {
         id: "activity-scene-main",
@@ -188,6 +191,7 @@ const buildings = [
     isAttraction: true,
     showInHistory: false,
     x: 41.44, y: 45.61,
+    labelSide: "left",
     filmingLocations: [
       {
         id: "library-scene-lockers",
@@ -238,6 +242,7 @@ const buildings = [
     isAttraction: true,
     showInHistory: false,
     x: 56.50, y: 51.39,
+    labelSide: "right",
     filmingLocations: [
       {
         id: "classroom-scene-main",
@@ -370,6 +375,7 @@ const buildings = [
     isAttraction: false,
     showInHistory: true,
     x: 28.74, y: 54.68,
+    labelSide: "right",
     facilities: [],
     historyZh: "來自深淵的殷紅巨爪\n國立中正大學體育館位於校園西北側斜坡，鄰近梅山斷層，由喻肇川建築師規劃設計，基地面積約4.5公頃，主要由主館、副館及游泳館三棟獨立建築組成。各館舍透過大型圓柱迴廊相互連接，形成兼具運動訓練、休閒活動與公共交流功能的建築群。\n\n體育館最具辨識度的特色，是建築外側宛如巨大爪牙般的殷紅色鋼桁架。由於基地鄰近斷層帶，建築師採用筏式基礎，使建築荷重能夠較均勻地傳遞至地基，並配置剪力牆、大型鋼筋混凝土圓柱及鋼桁架，以提升整體結構的穩定性。大型鋼桁架除了具有結構支撐功能，也有助於創造寬敞、少受柱體阻隔的室內運動空間。\n\n大型圓柱、外露鋼桁架及藍綠色玻璃帷幕，共同塑造體育館雄偉而富有張力的外觀。圓柱柱頭融入中國傳統建築的雀替意象，將原本屬於木構建築的構件形式轉化為現代鋼筋混凝土建築的裝飾語彙，呈現喻肇川建築師融合傳統與現代的設計特色。\n\n根據官方校史建築資料，體育館主館地下層早期設有四座壁球室及一座具有十條球道的保齡球場，其中保齡球場後來改建為健身房。主館一樓設有桌球室，三樓配置籃球及排球場地，四樓則利用挑高空間設置環繞主球場的室內合成橡膠跑道。\n\n副館原設有羽球、體操及攀岩等運動空間，部分設施後續因應使用需求進行調整。三棟館舍中央的圓形鏤空廣場與迴廊，過去亦曾作為學生歌唱比賽等校園活動的場地。\n\n體育館不僅是師生運動與休閒的重要場所，更是中正大學因應特殊地質環境，將結構工程、耐震需求、運動機能與建築美學相互結合的代表性作品。",
     historyEn: "Crimson Claws from the Abyss\nThe National Chung Cheng University Gymnasium sits on a slope in the northwest of campus, near the Meishan Fault. Designed by architect Yu Chao-Chuan, it occupies a site of about 4.5 hectares and consists mainly of three separate buildings: the main hall, the annex and the natatorium. They are linked by corridors with large round columns, forming a complex for sports training, recreation and public interaction.\n\nIts most recognizable feature is the crimson steel trusswork on the exterior, resembling giant claws. Because the site is close to a fault zone, the architect used a mat foundation so that the building load is spread more evenly to the ground, together with shear walls, large reinforced-concrete round columns and steel trusses to improve overall structural stability. Besides providing support, the large trusses help create spacious indoor sports areas with few obstructing columns.\n\nThe massive columns, exposed steel trusses and blue-green glass curtain walls give the Gymnasium a majestic and dynamic appearance. The column capitals incorporate the image of the que-ti, a decorative bracket in traditional Chinese architecture, turning a component of timber construction into a decorative element of modern reinforced concrete and reflecting Yu Chao-Chuan's blend of tradition and modernity.\n\nAccording to official university building records, the basement of the main hall originally had four squash courts and a ten-lane bowling alley, which was later converted into a fitness room. The first floor has a table tennis room, the third floor has basketball and volleyball courts, and the fourth floor uses the high ceiling space for an indoor synthetic rubber running track circling the main court.\n\nThe annex originally housed badminton, gymnastics and climbing areas, some of which were later adjusted to meet changing needs. The circular open plaza and corridors at the center of the three buildings were also once used for campus events such as student singing contests.\n\nThe Gymnasium is not only an important place for sports and recreation, but also a representative work in which CCU responded to special geological conditions by combining structural engineering, seismic requirements, athletic functions and architectural aesthetics."
@@ -425,8 +431,8 @@ const buildings = [
     isAttraction: false,
     showInHistory: true,
     points: [
-      { x: 45.92, y: 59.94, labelZh: "一", labelEn: "I" },
-      { x: 37.93, y: 62.35, labelZh: "二", labelEn: "II" }
+      { x: 45.92, y: 59.94, labelZh: "一", labelEn: "I", side: "right" },
+      { x: 37.93, y: 62.35, labelZh: "二", labelEn: "II", side: "left" }
     ],
     facilities: [],
     historyZh: "山坡上的積木盒——理性與自然的結合\n國立中正大學理學院位於校園東北角、紫荊大道尾端，其中理學院一館由藍之光與仲澤還兩位建築師共同設計。根據1989年校園整體規劃，為減少大型機械設備及研究材料運輸對校園主要動線造成的影響，理學院與工學院被安排於校園較後方的位置，以兼顧科學研究需求及校園交通機能。\n\n理學院一館於1990年2月1日開工，工程造價約新臺幣2.66億元，並於1991年完成主要工程。隨著科學教育與研究領域持續發展，校方後續興建理學院二館，於2007年3月23日落成，新增化學館及生物館，即今日的化生館與生醫館，使理學院形成更完整的教學與研究建築群。\n\n理學院一館以深紅色狹長矩形量體為主，採鋼筋混凝土構造，地上五層，建築高度約20公尺。方正的外觀、筆直的線條、平坦屋頂及簡潔的磚紅色立面，呈現西方現代主義建築重視理性、機能與秩序的特色，與科學研究強調邏輯、實證及理性探索的精神相互呼應。\n\n由於理學院基地具有明顯坡度，建築師順應自然地形安排不同館舍的樓層及出入口。從主要入口進入時，數學及行政館的相應樓層為二樓，而兩側地震館與物理館的相應位置則為三樓。各棟建築透過天橋、長廊及階梯相互連接，形成富有立體層次的空間配置。\n\n理學院亦因應中正大學鄰近梅山斷層的地理條件，規劃地震紀錄室、地震繪圖室及相關研究空間。地震館內具有特色的正三角形環形階梯，更結合地震博物館的展示功能，使參觀者能沿著樓梯探索地球科學及地震相關知識。\n\n理學院看似由簡潔方正的積木盒組合而成，實際上蘊藏順應地形、自然採光及專業研究需求的設計巧思，展現科學理性、建築機能與自然環境之間的緊密關係。",
@@ -438,6 +444,7 @@ const buildings = [
     nameEn: "Faculty Housing",
     isAttraction: false,
     showInHistory: true,
+    // 尚無座標：地圖上不顯示標記
     facilities: [],
     historyZh: "校園中的住宅聚落——學術與生活的延伸\n國立中正大學學人宿舍是創校初期整體校園生活機能規劃的重要組成部分。相較於提供大量學生集中住宿的大學部宿舍，學人宿舍更著重家庭生活、居住品質及私人空間，透過不同住宅形式，滿足教職員及其家庭的多元居住需求。\n\n根據官方校史建築工程資料，學人宿舍分為甲、乙、丙、丁、戊五種建築形式，各類型具有不同的樓地板面積、住宅配置及使用機能，反映創校初期對於不同家庭規模與居住需求的考量。\n\n其中，甲式與乙式宿舍皆採雙併式住宅設計。甲式宿舍共有五棟、十戶，每戶樓地板面積約189平方公尺；乙式宿舍則共有二十七棟、五十四戶，每戶樓地板面積約156平方公尺。兩種住宅皆規劃三間臥房、三間衛浴，以及更衣室、客廳與餐廳等生活空間，在維持完整住宅機能的同時，透過不同的建築面積提供多樣化的居住選擇。\n\n丙式宿舍共有三棟、十二戶，每戶樓地板面積約147平方公尺；丁式宿舍則採一棟一戶的住宅形式，樓地板面積約373平方公尺。不同住宅類型共同構成學人宿舍區的空間特色，使校園住宅不侷限於單一格局，而能因應不同家庭的生活需求。\n\n從校園發展的角度而言，學人宿舍不只是提供教職員住宿的住宅設施，更是中正大學建立完整學術社群的重要基礎。透過將教學、研究與居住空間納入整體校園規劃，使大學不再只是上課及工作的場所，也成為具有日常生活機能的社群環境。\n\n學人宿舍反映中正大學創校初期的大學城構想，見證學校從基礎建築工程逐步發展為完整學術生活環境的歷程。相較於具有鮮明造型的學院建築，學人宿舍以住宅空間呈現校園歷史的另一個面向，是理解中正大學空間發展、教職員生活及學術社群形成的重要建築群。",
     historyEn: "A Residential Village on Campus: Where Scholarship Meets Daily Life\nFaculty Housing at National Chung Cheng University was an important part of the campus living functions planned in the university's founding period. Compared with the undergraduate dormitories, which house large numbers of students, faculty housing places more emphasis on family life, living quality and private space, using different housing types to meet the varied needs of faculty, staff and their families.\n\nAccording to official university building records, faculty housing comes in five types, A, B, C, D and E, each with different floor areas, layouts and functions, reflecting the consideration given in the early days to families of different sizes and needs.\n\nTypes A and B are both semi-detached designs. Type A has five buildings with ten units of about 189 square meters each, and Type B has twenty-seven buildings with fifty-four units of about 156 square meters each. Both include three bedrooms, three bathrooms, a dressing room, a living room and a dining room, offering different choices of size while keeping complete residential functions.\n\nType C has three buildings with twelve units of about 147 square meters each, while Type D consists of single-household houses of about 373 square meters. Together, these types give the faculty housing area its spatial character, so that campus housing is not limited to a single layout and can meet the needs of different families.\n\nIn terms of campus development, faculty housing is more than accommodation for staff; it is an important foundation for building a complete academic community at CCU. By including teaching, research and living spaces in one master plan, the university became not just a place for classes and work, but a community where daily life takes place.\n\nFaculty housing reflects the university town concept of CCU's founding period and records the school's progress from basic construction to a complete environment for academic life. Compared with the distinctive college buildings, it presents another side of campus history through residential space, and is an important building group for understanding CCU's spatial development, faculty life and the formation of its academic community."
@@ -470,11 +477,13 @@ const buildings = [
     nameEn: "Outdoor Sports Courts",
     isAttraction: false,
     showInHistory: true,
+    // 室外球場的每個圖標只標示球場種類（網球場、排球場…），避免名稱過長而互相重疊
+    labelOnlyPoint: true,
     points: [
       { x: 17.30, y: 29.24, labelZh: "網球場", labelEn: "Tennis Courts" },
-      { x: 18.81, y: 37.21, labelZh: "排球場", labelEn: "Volleyball Courts" },
-      { x: 14.28, y: 39.40, labelZh: "籃球場", labelEn: "Basketball Courts" },
-      { x: 16.70, y: 52.85, labelZh: "高爾夫球場", labelEn: "Golf Course" },
+      { x: 18.81, y: 37.21, labelZh: "排球場", labelEn: "Volleyball Courts", side: "right" },
+      { x: 14.28, y: 39.40, labelZh: "籃球場", labelEn: "Basketball Courts", side: "top" },
+      { x: 16.70, y: 52.85, labelZh: "高爾夫球場", labelEn: "Golf Course", side: "top" },
       { x: 16.70, y: 60.67, labelZh: "足壘球場", labelEn: "Kickball Field" },
       { x: 6.35, y: 37.06, labelZh: "棒球場", labelEn: "Baseball Field" }
     ],
@@ -500,6 +509,7 @@ const buildings = [
     isAttraction: false,
     showInHistory: true,
     x: 56.50, y: 62.50,
+    labelSide: "right",
     facilities: [],
     historyZh: "法治精神與校園學術空間的拓展\n國立中正大學法學院由潘冀與王秋華兩位建築師共同設計，於1994年3月1日開工，1997年10月16日完工，由中華工程股份有限公司承包興建。法學院與教育學院一館屬於同一工程計畫，合計工程造價為新臺幣4億3,900萬元，建築採用鋼筋混凝土柱樑系統。\n\n中正大學創校初期以文學院、理學院、社會科學院、工學院及管理學院等五個學院為主要學術架構，隨著學校規模逐漸擴大，法律教育亦成為校園發展的重要方向。法學院於1998年正式成立，象徵中正大學的學術領域進一步延伸至法律專業教育與法學研究。\n\n在建築設計方面，法學院與教育學院一館透過不同高度及尺度的矩形量體組合，形成富有層次的建築群。建築立面的轉折與不同樓層高度，使大型教研空間不侷限於單一方正量體，而能呈現具有變化的空間輪廓。\n\n兩位設計建築師潘冀與王秋華亦曾共同參與中正大學圖書資訊大樓的設計。透過不同建築作品，可以觀察創校時期建築師如何因應圖書館、教學研究及行政等不同使用需求，安排建築量體與空間機能。\n\n法學院作為法律專業人才培育的重要場所，承擔法律知識傳授、學術研究及公共議題討論等功能。法律教育所關注的社會秩序、人權保障與公平正義，也使法學院成為校園中連結學術研究與社會實務的重要空間。\n\n從校園發展史而言，法學院的興建見證中正大學由創校初期的基礎建設，逐步走向學術領域多元化與教育體系完善的歷程，具有重要的歷史意義。",
     historyEn: "The Rule of Law and the Expansion of Academic Space\nThe College of Law at National Chung Cheng University was jointly designed by architects Pan Shii and Wang Chiu-Hwa. Construction began on March 1, 1994 and was completed on October 16, 1997 by BES Engineering Corporation. The College of Law and Education Building I belonged to the same project, with a combined cost of NT$439 million, and use a reinforced-concrete column-and-beam system.\n\nIn its founding period, CCU's academic structure rested mainly on five colleges: Humanities, Science, Social Sciences, Engineering and Management. As the university grew, legal education also became an important direction of development. The College of Law was formally established in 1998, marking the extension of CCU's academic fields into professional legal education and legal research.\n\nArchitecturally, the College of Law and Education Building I combine rectangular volumes of different heights and scales into a layered building group. The turns in the facades and the varying floor heights mean that these large teaching and research spaces are not confined to a single square block, but present a varied outline.\n\nThe two architects, Pan Shii and Wang Chiu-Hwa, also worked together on the university's Library and Information Building. Comparing these works shows how architects of the founding period arranged building volumes and spatial functions for the differing needs of libraries, teaching, research and administration.\n\nAs an important place for training legal professionals, the College of Law serves to pass on legal knowledge, conduct academic research and discuss public issues. Legal education's concern with social order, the protection of human rights and fairness and justice also makes the college an important space on campus linking academic research with social practice.\n\nIn the history of campus development, its construction reflects CCU's progress from the basic construction of its founding period toward diverse academic fields and a more complete educational system, and holds important historical significance."
@@ -511,6 +521,7 @@ const buildings = [
     isAttraction: false,
     showInHistory: true,
     x: 54.51, y: 56.36,
+    labelSide: "left",
     facilities: [],
     historyZh: "教育研究與人才培育的起點\n國立中正大學教育學院一館由潘冀與王秋華兩位建築師共同設計，與法學院於1994年3月1日同步開工，並於1998年11月17日完工。工程由中華工程股份有限公司承包，採用鋼筋混凝土柱樑系統，與法學院合計工程造價為新臺幣4億3,900萬元。\n\n教育學院一館的興建反映中正大學創校後逐步擴充學術研究領域的歷程。隨著教育相關研究與教學需求增加，校方開始規劃更完整的教育專業空間，並於1999年正式成立教育學院，使教育研究、專業人才培育及相關學術活動獲得更完善的組織架構。\n\n在建築規劃方面，教育學院一館與法學院具有共同的工程背景，透過不同尺度的矩形建築量體與樓層高度，形成具有空間層次的教研建築群。兩館的共同設計與興建，也反映中正大學在擴充校園設施時，對整體空間配置及工程整合的考量。\n\n教育學院所關注的領域涵蓋教育理論、課程與教學、成人教育及教育制度等不同面向，其建築空間除了提供一般教學與研究功能，也承載師生討論教育議題、進行學術交流及培養教育專業能力的日常活動。\n\n隨著教育學院持續發展，原有教研空間逐漸擴充，校方後續興建教育學院二館，使兩棟建築共同構成教育學院的教學與研究基地。\n\n教育學院一館不僅是教育專業知識傳承的場所，也見證中正大學從研究型大學的創校構想，逐步發展出更多元的教育研究與人才培育體系。其興建歷程亦是理解校園學術組織與實體空間如何共同發展的重要案例。",
     historyEn: "The Starting Point of Education Research and Talent Development\nEducation Building I of National Chung Cheng University was jointly designed by architects Pan Shii and Wang Chiu-Hwa. Construction began on March 1, 1994, at the same time as the College of Law, and was completed on November 17, 1998. It was built by BES Engineering Corporation using a reinforced-concrete column-and-beam system, with a combined cost with the College of Law of NT$439 million.\n\nIts construction reflects how CCU gradually expanded its fields of academic research after its founding. As the needs of education-related research and teaching grew, the university began planning more complete professional space for education, and formally established the College of Education in 1999, giving education research, professional training and related academic activities a better organizational framework.\n\nIn terms of planning, Education Building I shares its engineering background with the College of Law. Rectangular volumes of different scales and floor heights form a teaching and research complex with spatial depth. The joint design and construction of the two buildings also reflects the university's consideration of overall layout and engineering integration when expanding its facilities.\n\nThe College of Education covers educational theory, curriculum and instruction, adult education, educational systems and other areas. Besides general teaching and research, its spaces host the daily activities of teachers and students discussing educational issues, exchanging ideas and developing professional abilities.\n\nAs the college continued to grow, the original teaching and research space was gradually expanded. The university later built Education Building II, and the two buildings together form the teaching and research base of the College of Education.\n\nEducation Building I is not only a place for passing on professional knowledge in education; it also shows how CCU moved from its founding vision as a research university toward a more diverse system of education research and talent development. Its construction is an important example for understanding how academic organization and physical space develop together on campus."
@@ -522,6 +533,7 @@ const buildings = [
     isAttraction: false,
     showInHistory: true,
     x: 57.83, y: 56.36,
+    labelSide: "right",
     facilities: [],
     historyZh: "延續建築脈絡的教育新空間\n國立中正大學教育學院二館由潘冀與王秋華兩位建築師共同設計，於2006年11月3日開工，2008年11月18日完工，由興亞營造工程股份有限公司承包興建，工程造價為新臺幣1億2,488萬元，建築採用鋼筋混凝土柱樑系統。\n\n相較於1990年代創校初期陸續興建的各學院建築，教育學院二館屬於中正大學較晚期的校園建設，距離教育學院一館完工約十年。其興建背景反映教育學院成立後，隨著學術組織、教學活動與研究需求持續發展，原有空間逐漸需要進一步擴充。\n\n值得注意的是，教育學院一館與二館皆由潘冀與王秋華共同設計。相同建築師參與不同時期的校園建設，使兩館具有共同的設計背景，也提供觀察中正大學建築發展延續性的重要線索。從創校初期的圖書資訊大樓，到1990年代的法學院與教育學院一館，再到2000年代的教育學院二館，可以看出兩位建築師長期參與中正大學校園空間的建設歷程。\n\n教育學院二館的主要歷史意義，在於進一步完善教育領域的教學與研究環境，使教育學院能夠因應不同時期的學術發展需求。兩棟館舍共同承擔課程教學、學術研究及師生交流等功能，形成較完整的教育專業空間。\n\n從整體校園發展而言，教育學院二館代表中正大學由創校初期的大規模基礎建設，逐步轉向既有學院空間的擴充與完善。這座建築不僅是教育學院成長的實體見證，也反映大學建築必須隨著知識發展、教育需求及學術組織變遷而持續調整的特性。",
     historyEn: "A New Space for Education That Continues the Architectural Thread\nEducation Building II of National Chung Cheng University was jointly designed by architects Pan Shii and Wang Chiu-Hwa. Construction began on November 3, 2006 and was completed on November 18, 2008 by Hsing Ya Construction, at a cost of NT$124.88 million. It uses a reinforced-concrete column-and-beam system.\n\nCompared with the college buildings erected during the founding period of the 1990s, Education Building II is a later addition to campus, built about ten years after Education Building I was completed. Its construction reflects the fact that, after the College of Education was established, continuing growth in its organization, teaching and research gradually made further expansion of the original space necessary.\n\nNotably, both Education Building I and Education Building II were designed by Pan Shii and Wang Chiu-Hwa. The participation of the same architects in campus construction at different times gives the two buildings a shared design background and offers an important clue to the continuity of CCU's architectural development. From the Library and Information Building of the founding period, to the College of Law and Education Building I in the 1990s, to Education Building II in the 2000s, one can see the two architects' long involvement in shaping the campus.\n\nThe main historical significance of Education Building II lies in further improving the teaching and research environment in the field of education, enabling the college to meet the needs of academic development at different stages. The two buildings together support courses, academic research and interaction between teachers and students, forming a more complete professional space for education.\n\nIn terms of overall campus development, Education Building II represents CCU's shift from large-scale basic construction in its founding period toward expanding and improving existing college spaces. It is not only physical evidence of the College of Education's growth, but also reflects how university architecture must keep adapting to changes in knowledge, educational needs and academic organization."
@@ -544,6 +556,7 @@ const buildings = [
     isAttraction: false,
     showInHistory: true,
     x: 45.31, y: 20.10,
+    labelSide: "left",
     facilities: [],
     historyZh: "青春匯聚之所——校園文化與公共生活的舞臺\n國立中正大學學生活動中心由藍之光與仲澤還兩位建築師共同設計，於1992年1月11日開工，1994年4月25日完工，由行政院國軍退除役官兵輔導委員會榮民工程事業管理處承包興建，建築採用鋼筋混凝土柱樑系統。其工程造價與大禮堂及第一期大學部宿舍合併列計，總額為新臺幣13億9,972萬元。\n\n學生活動中心的興建反映中正大學創校初期除了重視教學與學術研究之外，也積極規劃學生自治、社團活動、藝文展演及公共交流所需的生活空間，使校園不僅是知識傳授的場所，更能成為培養多元能力與建立人際關係的生活環境。\n\n在建築設計方面，學生活動中心以中央建築量體搭配兩側延伸的翼狀構造，形成向前方開展的空間布局，並與前方廣場、公共走廊及周邊景觀相互連結。不同尺度的室內與室外空間，使建築能夠容納集會、排練、表演及學生交流等多樣化活動。\n\n學生活動中心最具特色的地方，在於建築的使用方式隨著學生世代不斷改變。從社團博覽會、迎新活動、成果發表、音樂演出到各類藝文展演，學生透過不同形式的活動賦予建築新的生命力。中庭及公共空間也成為學生聚集、交流與展現創意的重要舞臺。\n\n相較於以專業教學與研究為主要功能的學院建築，學生活動中心更著重跨領域的人際互動及校園公共生活。來自不同科系與背景的學生，得以透過共同興趣、社團組織及活動籌備建立連結，形成獨特的大學文化。\n\n學生活動中心不僅是一座校園公共建築，更是承載歷屆學生青春記憶、社團文化與創造力的場所，見證中正大學校園生活持續發展與傳承的歷程。",
     historyEn: "Where Youth Gathers: A Stage for Campus Culture and Public Life\nThe Student Activity Center of National Chung Cheng University was jointly designed by architects Lan Chih-Kuang and Chung Tse-Huan. Construction began on January 11, 1992 and was completed on April 25, 1994 by the RSEA Engineering Corporation of the Executive Yuan's Vocational Assistance Commission for Retired Servicemen. It uses a reinforced-concrete column-and-beam system. Its cost was listed together with the Grand Auditorium and the first phase of the undergraduate dormitories, for a total of NT$1,399.72 million.\n\nIts construction reflects that, in the founding period, CCU valued not only teaching and research but also actively planned living space for student self-government, club activities, arts performances and public interaction, so that the campus would be not only a place for imparting knowledge but also an environment for developing diverse abilities and building relationships.\n\nArchitecturally, a central volume is paired with wing structures extending on both sides, forming a layout that opens toward the front and connects with the front plaza, public corridors and surrounding landscape. Indoor and outdoor spaces of different scales allow the building to accommodate assemblies, rehearsals, performances and student interaction.\n\nThe most distinctive thing about the Activity Center is that the way it is used keeps changing with each generation of students. From club fairs, freshman welcome events and showcases to concerts and all kinds of arts performances, students give the building new life through different activities. The atrium and public spaces also serve as important stages where students gather, interact and display their creativity.\n\nCompared with college buildings mainly devoted to specialized teaching and research, the Student Activity Center focuses more on interaction across disciplines and on campus public life. Students from different departments and backgrounds form connections through shared interests, clubs and event planning, creating a distinctive university culture.\n\nThe Student Activity Center is not only a public building on campus, but also a place that carries the youthful memories, club culture and creativity of successive classes of students, witnessing the continuing development and passing on of campus life at CCU."
@@ -572,13 +585,12 @@ function getHistoryBuildings() {
 }
 
 /* ==================================
-   3. 產生地圖標記（桌機與手機精準對齊）
+   3. 產生地圖標記（圖標 + 建築名稱）
 ================================== */
 function renderMarkers() {
   const mapStage = document.getElementById("mapStage");
 
-  // 先清除舊標記與名稱，避免重複顯示
-  mapStage.querySelectorAll(".marker, .marker-label, .marker-name, .marker-group")
+  mapStage.querySelectorAll(".marker, .marker-label")
     .forEach(el => el.remove());
 
   const targetList = currentMapMode === "history"
@@ -593,38 +605,42 @@ function renderMarkers() {
       (building.x === undefined ? [] : [building]);
 
     points.forEach(point => {
-      let name = textFor(building.nameZh, building.nameEn);
-      if (point.labelZh) {
-        name += " " + textFor(point.labelZh, point.labelEn);
-      }
+      const buildingName = textFor(building.nameZh, building.nameEn);
+      const pointLabel = point.labelZh
+        ? textFor(point.labelZh, point.labelEn)
+        : "";
 
-      // 統一以 .marker-group 錨定座標，確保電腦版與手機版圖標、名稱、START 徽章完全對齊
-      const group = document.createElement("div");
-      group.className = "marker-group";
-      group.style.left = point.x + "%";
-      group.style.top = (100 - point.y) + "%";
+      // 完整名稱：用於 tooltip 與無障礙文字
+      const fullName = pointLabel ? buildingName + " " + pointLabel : buildingName;
 
-      // 活動中心上方標示導覽起點 START
-      if (currentMapMode === "attractions" && building.id === "activity-center") {
-        const badge = document.createElement("span");
-        badge.className = "marker-label start-badge";
-        badge.textContent = "START";
-        group.appendChild(badge);
-      }
+      // 圖標旁顯示的文字（室外球場只顯示球場種類）
+      const shownName = building.labelOnlyPoint && pointLabel
+        ? pointLabel
+        : fullName;
 
-      // 建立景點圖釘
       const marker = document.createElement("button");
       marker.type = "button";
       marker.className = "marker";
-      marker.textContent = pinIcon;
-      marker.title = name;
-      marker.setAttribute(
-        "aria-label",
-        textFor("查看", "View") + " " + name
-      );
 
-      marker.onclick = (event) => {
-        event.stopPropagation();
+      const pin = document.createElement("span");
+      pin.className = "marker-pin";
+      pin.textContent = pinIcon;
+      marker.appendChild(pin);
+
+      const nameTag = document.createElement("span");
+      nameTag.className = "marker-name";
+      const side = point.side || building.labelSide;
+      if (side) nameTag.classList.add("side-" + side);
+      nameTag.textContent = shownName;
+      marker.appendChild(nameTag);
+
+      marker.style.left = point.x + "%";
+      marker.style.top = (100 - point.y) + "%";
+
+      marker.title = fullName;
+      marker.setAttribute("aria-label", textFor("查看", "View") + " " + fullName);
+
+      marker.onclick = () => {
         if (currentMapMode === "history") {
           openHistoryPopup(building.id);
         } else {
@@ -632,19 +648,25 @@ function renderMarkers() {
         }
       };
 
-      // 建立顯示在圖釘下方的景點名稱
-      const nameLabel = document.createElement("span");
-      nameLabel.className = "marker-name";
-      nameLabel.textContent = name;
+      mapStage.appendChild(marker);
 
-      group.appendChild(marker);
-      group.appendChild(nameLabel);
-      mapStage.appendChild(group);
+      // 景點介紹：在活動中心旁標示導覽起點
+      if (currentMapMode === "attractions" && building.id === "activity-center") {
+        const badge = document.createElement("span");
+        badge.className = "marker-label start-badge";
+        badge.textContent = "START";
+        badge.style.left = marker.style.left;
+        badge.style.top = marker.style.top;
+        mapStage.appendChild(badge);
+      }
     });
   });
 }
 
-/* 建築歷史圖片：檔案請放在 images 資料夾（支援單張字串或多張陣列） */
+/* ==================================
+   建築歷史圖片：檔案請放在 images 資料夾
+   值可以是單一路徑（字串），或多張照片（陣列，可左右滑動）
+================================== */
 const historyImages = {
   "hist-library-info": "images/history-library-info.jpg",
   "hist-gymnasium": "images/history-gymnasium.jpg",
@@ -656,6 +678,7 @@ const historyImages = {
   "hist-faculty-housing": "images/history-faculty-housing.jpg",
   "hist-management": "images/history-management.jpg",
   "hist-track-stadium": "images/history-track-stadium.jpg",
+  // 室外球場：原本 1 張，再新增 4 張，共 5 張
   "hist-outdoor-courts": [
     "images/history-outdoor-courts.jpg",
     "images/history-outdoor-courts-2.jpg",
@@ -672,67 +695,11 @@ const historyImages = {
   "hist-administration": "images/history-administration.jpg"
 };
 
-function getHistoryImageList(buildingId) {
-  const entry = historyImages[buildingId];
-  if (!entry) return [];
-  return Array.isArray(entry) ? entry : [entry];
-}
-
-function renderHistoryGallery(container, images, altText) {
-  container.innerHTML = "";
-  if (!images.length) return;
-
-  if (images.length === 1) {
-    const img = document.createElement("img");
-    img.src = images[0];
-    img.alt = altText;
-    img.className = "history-main-image";
-    img.onerror = function () { this.style.display = "none"; };
-    container.appendChild(img);
-    return;
-  }
-
-  const wrapper = document.createElement("div");
-  wrapper.className = "carousel-shell";
-
-  const viewport = document.createElement("div");
-  viewport.className = "carousel-viewport";
-
-  const carousel = document.createElement("div");
-  carousel.className = "photo-carousel";
-
-  images.forEach((src, idx) => {
-    const slide = document.createElement("div");
-    slide.className = "photo-slide";
-    slide.appendChild(createPhoto(src, `${altText} (${idx + 1}/${images.length})`));
-    carousel.appendChild(slide);
-  });
-
-  viewport.appendChild(carousel);
-  addCarouselControls(viewport, carousel);
-
-  const footer = document.createElement("div");
-  footer.className = "slide-footer";
-
-  const label = document.createElement("span");
-  label.textContent = textFor(`📷 建築照片 (1/${images.length})`, `📷 Photos (1/${images.length})`);
-
-  const hint = document.createElement("span");
-  hint.className = "slide-hint";
-  hint.textContent = textFor("← 左右滑動或按箭頭切換 →", "← Swipe or use arrows →");
-
-  carousel.addEventListener("scroll", () => {
-    const width = carousel.clientWidth || 1;
-    const idx = Math.min(images.length - 1, Math.max(0, Math.round(carousel.scrollLeft / width)));
-    label.textContent = textFor(`📷 建築照片 (${idx + 1}/${images.length})`, `📷 Photos (${idx + 1}/${images.length})`);
-  });
-
-  footer.appendChild(label);
-  footer.appendChild(hint);
-
-  wrapper.appendChild(viewport);
-  wrapper.appendChild(footer);
-  container.appendChild(wrapper);
+// 取得某棟建築的所有照片（一律回傳陣列）
+function getHistoryImages(buildingId) {
+  const value = historyImages[buildingId];
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
 }
 
 /* ==================================
@@ -745,10 +712,8 @@ function openPopup(buildingId) {
   const name = textFor(building.nameZh, building.nameEn);
   document.getElementById("popupBuildingName").textContent = name;
 
-  const attrContent = document.getElementById("attractionPopupContent");
-  const histContent = document.getElementById("historyPopupContent");
-  attrContent.style.display = "block";
-  histContent.style.display = "none";
+  document.getElementById("attractionPopupContent").style.display = "block";
+  document.getElementById("historyPopupContent").style.display = "none";
 
   renderScenes(building);
   renderFacilities(building);
@@ -775,38 +740,7 @@ function openHistoryPopup(buildingId) {
   document.getElementById("attractionPopupContent").style.display = "none";
   document.getElementById("historyPopupContent").style.display = "block";
 
-  const historyImage = document.getElementById("historyPopupImage");
-  const imageList = getHistoryImageList(buildingId);
-
-  let gallery = document.getElementById("historyPopupGallery");
-  if (!gallery) {
-    gallery = document.createElement("div");
-    gallery.id = "historyPopupGallery";
-    gallery.style.marginBottom = "12px";
-    historyImage.parentNode.insertBefore(gallery, historyImage);
-  }
-
-  if (imageList.length > 1) {
-    historyImage.style.display = "none";
-    historyImage.removeAttribute("src");
-    gallery.style.display = "block";
-    renderHistoryGallery(gallery, imageList, name);
-  } else {
-    gallery.style.display = "none";
-    gallery.innerHTML = "";
-    const imagePath = imageList[0];
-    historyImage.onerror = function () {
-      this.style.display = "none";
-    };
-    if (imagePath) {
-      historyImage.src = imagePath;
-      historyImage.alt = name;
-      historyImage.style.display = "block";
-    } else {
-      historyImage.removeAttribute("src");
-      historyImage.style.display = "none";
-    }
-  }
+  renderHistoryGallery(buildingId, name);
 
   document.getElementById("historyPopupText").textContent =
     historyFor(building);
@@ -818,6 +752,77 @@ function openHistoryPopup(buildingId) {
   popup.scrollTop = 0;
   window.currentBuildingId = buildingId;
   window.currentPopupMode = "history";
+}
+
+/* 建築歷史 Popup 的照片：1 張直接顯示，多張可左右滑動 */
+function renderHistoryGallery(buildingId, name) {
+  const gallery = document.getElementById("historyPopupGallery");
+  gallery.innerHTML = "";
+
+  const images = getHistoryImages(buildingId);
+
+  if (images.length === 0) {
+    gallery.style.display = "none";
+    return;
+  }
+
+  gallery.style.display = "block";
+
+  // 單張照片：維持原本行為（找不到檔案就隱藏）
+  if (images.length === 1) {
+    const img = document.createElement("img");
+    img.className = "history-main-image";
+    img.alt = name;
+    img.onerror = function () {
+      gallery.style.display = "none";
+    };
+    img.src = images[0];
+    gallery.appendChild(img);
+    return;
+  }
+
+  // 多張照片：左右滑動
+  const carousel = document.createElement("div");
+  carousel.className = "photo-carousel";
+
+  images.forEach((src, index) => {
+    const slide = document.createElement("div");
+    slide.className = "photo-slide";
+    slide.appendChild(createPhoto(src, name + " " + (index + 1)));
+    carousel.appendChild(slide);
+  });
+
+  const footer = document.createElement("div");
+  footer.className = "slide-footer";
+
+  const counter = document.createElement("span");
+  const hint = document.createElement("span");
+  hint.className = "slide-hint";
+
+  const total = images.length;
+
+  function updateFooter(index) {
+    counter.textContent = "📷 " + (index + 1) + "/" + total;
+    if (index === 0) {
+      hint.textContent = textFor("← 往左滑看更多照片", "← Swipe left for more photos");
+    } else if (index === total - 1) {
+      hint.textContent = textFor("往右滑看上一張 →", "Swipe right for previous →");
+    } else {
+      hint.textContent = textFor("← 左右滑動看更多 →", "← Swipe to see more →");
+    }
+  }
+
+  carousel.addEventListener("scroll", () => {
+    const index = Math.round(carousel.scrollLeft / carousel.clientWidth);
+    updateFooter(Math.min(total - 1, Math.max(0, index)));
+  });
+
+  updateFooter(0);
+  footer.appendChild(counter);
+  footer.appendChild(hint);
+
+  gallery.appendChild(carousel);
+  gallery.appendChild(footer);
 }
 
 /* 下一個景點：直接前往，或跳過下一個 */
@@ -855,50 +860,8 @@ function renderNextStop(building) {
 /* ==================================
    5. 建立大圖片左右滑動（第1張：劇中畫面，往左滑：現在照片）
 ================================== */
-function addCarouselControls(viewport, carousel) {
-  const makeButton = (direction) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "carousel-arrow " + direction;
-    button.textContent = direction === "prev" ? "‹" : "›";
-    button.setAttribute(
-      "aria-label",
-      direction === "prev"
-        ? textFor("上一張圖片", "Previous image")
-        : textFor("下一張圖片", "Next image")
-    );
-
-    button.addEventListener("click", () => {
-      const width = carousel.clientWidth;
-      if (!width) return;
-
-      const currentIndex = Math.round(carousel.scrollLeft / width);
-      const totalSlides = carousel.children.length;
-      if (!totalSlides) return;
-
-      const nextIndex = direction === "next"
-        ? (currentIndex + 1) % totalSlides
-        : (currentIndex - 1 + totalSlides) % totalSlides;
-
-      carousel.scrollTo({
-        left: nextIndex * width,
-        behavior: "smooth"
-      });
-    });
-
-    return button;
-  };
-
-  viewport.appendChild(makeButton("prev"));
-  viewport.appendChild(makeButton("next"));
-}
-
 function createPhotoSlider(dramaSrc, realSrc) {
   const wrapper = document.createElement("div");
-  wrapper.className = "carousel-shell";
-
-  const viewport = document.createElement("div");
-  viewport.className = "carousel-viewport";
 
   const carousel = document.createElement("div");
   carousel.className = "photo-carousel";
@@ -916,10 +879,7 @@ function createPhotoSlider(dramaSrc, realSrc) {
   carousel.appendChild(slide1);
   carousel.appendChild(slide2);
 
-  viewport.appendChild(carousel);
-  addCarouselControls(viewport, carousel);
-
-  // 底部標籤與滑動提示（置於 viewport 外，避免與箭頭重疊）
+  // 底部標籤與往左滑提示
   const footer = document.createElement("div");
   footer.className = "slide-footer";
 
@@ -944,7 +904,7 @@ function createPhotoSlider(dramaSrc, realSrc) {
   footer.appendChild(label);
   footer.appendChild(hint);
 
-  wrapper.appendChild(viewport);
+  wrapper.appendChild(carousel);
   wrapper.appendChild(footer);
   return wrapper;
 }
@@ -996,7 +956,7 @@ function createPhoto(src, label) {
   img.src = src;
   img.alt = label;
 
-  img.onerror = function () {
+  img.onerror = function() {
     const placeholder = document.createElement("div");
     placeholder.className = "photo-placeholder";
     placeholder.textContent = src;
@@ -1023,12 +983,6 @@ function renderFacilities(building) {
     const card = document.createElement("div");
     card.className = "facility-card";
 
-    const carouselShell = document.createElement("div");
-    carouselShell.className = "carousel-shell";
-
-    const viewport = document.createElement("div");
-    viewport.className = "carousel-viewport";
-
     const carousel = document.createElement("div");
     carousel.className = "photo-carousel";
 
@@ -1038,13 +992,10 @@ function renderFacilities(building) {
 
     const slide2 = document.createElement("div");
     slide2.className = "photo-slide";
-    slide2.appendChild(createPhoto(second.image, textFor(second.labelSecondZh, second.labelSecondEn)));
+    slide2.appendChild(createPhoto(second.image, textFor(first.labelSecondZh, first.labelSecondEn)));
 
     carousel.appendChild(slide1);
     carousel.appendChild(slide2);
-
-    viewport.appendChild(carousel);
-    addCarouselControls(viewport, carousel);
 
     const footer = document.createElement("div");
     footer.className = "slide-footer";
@@ -1070,9 +1021,8 @@ function renderFacilities(building) {
     footer.appendChild(label);
     footer.appendChild(hint);
 
-    carouselShell.appendChild(viewport);
-    carouselShell.appendChild(footer);
-    card.appendChild(carouselShell);
+    card.appendChild(carousel);
+    card.appendChild(footer);
     list.appendChild(card);
     return;
   }
@@ -1140,7 +1090,7 @@ function renderHistory() {
     card.className = "history-row";
     card.id = "history-" + building.id;
 
-    // 每棟歷史建築都有獨立照片框；尚未放入照片時顯示提示，不會破圖。
+    // 每棟歷史建築都有獨立照片框（列表只顯示第一張）；尚未放入照片時顯示提示，不會破圖。
     const imageFrame = document.createElement("div");
     imageFrame.className = "history-row-image-frame";
     const historyImage = document.createElement("img");
@@ -1149,20 +1099,12 @@ function renderHistory() {
     const imagePlaceholder = document.createElement("span");
     imagePlaceholder.className = "history-row-image-placeholder";
     imagePlaceholder.textContent = textFor("請將此建築照片放入 images 資料夾", "Add this building photo to the images folder");
-
-    const imageList = getHistoryImageList(building.id);
-    const imagePath = imageList[0];
+    const imagePath = getHistoryImages(building.id)[0];
     if (imagePath) {
       historyImage.onload = () => { imagePlaceholder.style.display = "none"; };
       historyImage.onerror = () => { historyImage.style.display = "none"; };
       historyImage.src = imagePath;
       imageFrame.appendChild(historyImage);
-    }
-    if (imageList.length > 1) {
-      const countBadge = document.createElement("span");
-      countBadge.className = "history-photo-count";
-      countBadge.textContent = "+" + (imageList.length - 1);
-      imageFrame.appendChild(countBadge);
     }
     imageFrame.appendChild(imagePlaceholder);
     card.appendChild(imageFrame);
@@ -1214,12 +1156,12 @@ function showOnlyHistory() {
 
 // 景點 id → 建築歷史 id（沒列在這裡的景點不會顯示「查看建築歷史」）
 const historyLinks = {
-  "activity-center": "hist-activity-center",
-  "library": "hist-library-info",
-  "gym-outside": "hist-gymnasium"
+  "activity-center": "hist-activity-center", // 活動中心 → 學生活動中心
+  "library": "hist-library-info",            // 圖資大樓 → 圖書資訊大樓
+  "gym-outside": "hist-gymnasium"            // 體育館外面 → 體育館
 };
 
-let returnBuildingId = null;
+let returnBuildingId = null; // 返回鍵要回去的景點
 
 function backToAttraction() {
   currentMapMode = "attractions";
@@ -1231,7 +1173,7 @@ function backToAttraction() {
 
 // 從歷史清單點建築：跳出說明框，上方是「返回建築歷史」
 function openHistoryCard(buildingId) {
-  if (onlyHistoryId) return;
+  if (onlyHistoryId) return; // 單一建築畫面已直接顯示說明
   openHistoryPopup(buildingId);
   document.getElementById("popupBackButton").style.display = "";
   document.querySelector("#buildingPopup .close-btn").style.display = "none";
@@ -1290,8 +1232,8 @@ function renderTour() {
    地圖縮放：雙擊、雙指撐開 / 合起
    放大後用手指上下左右滑動查看
 ================================== */
-const DOUBLE_TAP_ZOOM = 1.6;
-const MAX_ZOOM = 3;
+const DOUBLE_TAP_ZOOM = 1.6; // 雙擊放大倍率
+const MAX_ZOOM = 3;          // 雙指最大倍率
 
 function setupMapZoom() {
   const area = document.querySelector(".map-area");
@@ -1302,11 +1244,13 @@ function setupMapZoom() {
   let lastX = 0;
   let lastY = 0;
 
+  // 取得畫面上某一點位於地圖的比例位置
   function ratioAt(x, y) {
     const box = stage.getBoundingClientRect();
     return { x: (x - box.left) / box.width, y: (y - box.top) / box.height };
   }
 
+  // 縮放到指定倍率，並讓 ratio 那一點移到畫面座標 (x, y)
   function setZoom(newScale, ratio, x, y) {
     scale = Math.min(MAX_ZOOM, Math.max(1, newScale));
 
@@ -1328,6 +1272,7 @@ function setupMapZoom() {
     area.scrollTop += box.top + ratio.y * box.height - y;
   }
 
+  // 雙指中點與距離
   function measure(touches) {
     const [a, b] = touches;
     return {
@@ -1357,9 +1302,12 @@ function setupMapZoom() {
   };
   area.addEventListener("touchend", endPinch);
   area.addEventListener("touchcancel", endPinch);
+
+  // iPhone Safari：避免雙指時整個網頁被放大
   area.addEventListener("gesturestart", event => event.preventDefault());
 
   area.addEventListener("click", event => {
+    // 點景點標記時不縮放
     if (event.target.closest(".marker")) return;
 
     const now = Date.now();
